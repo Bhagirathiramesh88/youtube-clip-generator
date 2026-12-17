@@ -1,0 +1,1 @@
+# One permitted channel per line: @handle or UC... channel ID

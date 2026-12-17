@@ -1,0 +1,45 @@
+---
+name: youtube-clip-generator
+description: Turns a long-form YouTube video into flagged 15-20 second Shorts clips (transcribe, pick highlights, cut, caption, 9:16 crop) and can watch a channel list for videos whose views per hour pass a threshold. Use when the user asks to clip a YouTube video, make Shorts from a long video, find highlight moments, or set up the clip trigger. Do not use for videos the user does not own or lacks permission to clip.
+---
+
+# YouTube Clip Generator
+
+Bundled script: `scripts/autoclip.py` (Python 3.10+, needs ffmpeg and yt-dlp on PATH; `pip install requests openai`).
+
+## Before starting, confirm with the user
+1. The video is theirs, or they have written permission, or it is in a paid clipping program. If not, stop and say why.
+2. These env vars are set: `XAI_API_KEY` (Grok STT), `MODEL_API_KEY` (Meta Model API / Muse), and `YT_API_KEY` (only for watch mode). Never print or commit keys.
+3. Whether they want vertical 9:16 and burned-in captions (default: both on in `config.json`).
+
+## Workflow: clip one video
+1. Copy `scripts/autoclip.py` into the working folder if it is not there.
+2. Run `python autoclip.py clip "<youtube-url-or-file>"`.
+3. Read `output/<video-id>/clips.csv`. Report each clip: start, end, duration, flag, score, replay, title, hook.
+4. Flags: `SHORT 15-20s` = target length; `Shorts (<=60s)` = still valid for Shorts; `long` = too long.
+5. If a stage fails, read the error, fix the script (STT response fields are the most likely mismatch), rerun. Transcripts and picks are cached, so reruns cost nothing.
+6. Put the finished clips in `output/<video-id>/` for the user to review. Do not upload anything unless the user approves each clip.
+
+## How the ranking works
+- YouTube's "Most replayed" graph splits a video into about 100 equal slices and scores how often viewers rewatch each one. YouTube's official API doesn't offer it; yt-dlp can read it from the page and return a `heatmap` field.
+- The script fetches the heatmap for each video and tells Muse which zones were replayed most, asking Muse to prefer moments in those zones.
+- It adds any replay peaks Muse missed as extra candidates.
+- Each clip gets a final score: 60% replay strength and 40% Muse's own score. The `heat_weight` setting in `config.json` controls the mix.
+- Overlapping clips are dropped, so you don't get three versions of the same peak.
+- `clips.csv` has a `replay` column from 0 to 1 so you can see why each clip ranked.
+- If no heatmap is available, ranking falls back to Muse's picks only, unless `require_heatmap` is true.
+
+## Workflow: watch mode (trigger)
+1. Create `channels.txt` with one `@handle` or `UC...` channel ID per line, only permitted channels.
+2. Tune `config.json`: `min_views`, `min_views_per_hour`, `max_age_hours`.
+3. Run `python autoclip.py watch`. It triggers `clip` when views per hour and views pass the thresholds, and records finished IDs in `done.json`.
+4. To schedule, suggest cron, Windows Task Scheduler, or a GitHub Actions workflow every 30 minutes with keys stored as secrets.
+
+## Rules
+- Add the user's own commentary, hook text or editing to every clip; plain re-uploads risk YouTube's reused content policy.
+- Prefer playlistItems and videos.list over search.list to save YouTube API quota.
+- Keep changes small; run the script after each change.
+- Costs are small (Grok STT about $0.10 per audio hour; Muse Spark tokens), but remind the user an API key needs billing set up with Meta.
+
+## Good first improvements
+Face-aware 9:16 crop, word-level captions, a `review` command sorted by score, approved-only upload.

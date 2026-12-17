@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+output/
+done.json
+.env
+*.mp4
+*.mp3
+*.srt
