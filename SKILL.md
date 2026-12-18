@@ -49,7 +49,18 @@ After base clips are cut, produce enhanced versions (never overwrite base clips)
 - Emotional background score: original synthesized music only (no copyrighted tracks), slow minor-key piano/pad, mixed low under speech with fades, varied slightly per clip.
 - Emoji captions: large animated emoji overlays matched to each clip's emotion/hook, pop-in at hook and mid-clip, clear of the speaker's face and burned-in captions. Verify color emoji render (no tofu).
 - Black-and-white to color transitions where they fit: start desaturated for somber/warning hooks, bloom to color at the reveal/punchline.
-- Small watermark in the bottom right corner: `@BhaskarPlayzOfficial`, subtle and readable, above the progress bar.
+- No watermark (removed at user request Dec 17, 2026).
 - Signature gradient frame and animated progress bar at the very bottom.
 - Keep 1080x1920 H.264+AAC, same durations; verify with ffprobe and a contact sheet.
 - Default set size when the user asks for a series: 15 clips per video, top clip published first, then one per day.
+
+## Approved final format (Dec 17, 2026)
+User rejected AI-voiceover commentary (too wordy, voice sounded bad). Final format for all Shorts:
+- Plain enhanced clip, 15-20 seconds total, 1080x1920, burned captions + hook overlay, emoji pop-ins, B&W-to-color ramp, original synthesized score low under speech, gradient frame, progress bar.
+- NO watermark, NO voiceover.
+- Each clip gets a long story caption file (`final/captions/<id>_clipNN_caption.txt`): title with emoji + #Shorts, 4-5 original paragraphs with context and the answer/takeaway from surrounding transcript, credit + link to original episode, hashtags, pinned-comment question.
+- Output finals to `output/<video-id>/final/` as `<id>_clipNN_final.mp4`; zip videos+captions per set.
+- Channel: AI Analyst Academy (@AIAnalystAcademy), not BhaskarPlayz. Schedule top-scored first, 3/day slots 9am/12pm/6pm ET when multiple series run.
+- Sample first for any format change; render the rest only after user approval. Show the sample video in chat.
+- Maintain `content-inventory.md` listing every clip, status, and ideas backlog.
+- Rights: user confirmed Dec 17, 2026 they do NOT have permission for third-party source videos; never promise clips are copyright-safe. Credit/link originals in every description. Own-footage reels (e.g. weight-loss journey) are preferred where possible.
