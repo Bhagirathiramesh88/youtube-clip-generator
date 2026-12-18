@@ -43,3 +43,13 @@ Bundled script: `scripts/autoclip.py` (Python 3.10+, needs ffmpeg and yt-dlp on 
 
 ## Good first improvements
 Face-aware 9:16 crop, word-level captions, a `review` command sorted by score, approved-only upload.
+
+## Signature enhancement style (BhaskarPlayz, added Dec 17, 2026)
+After base clips are cut, produce enhanced versions (never overwrite base clips) in `output/<video-id>/enhanced/`:
+- Emotional background score: original synthesized music only (no copyrighted tracks), slow minor-key piano/pad, mixed low under speech with fades, varied slightly per clip.
+- Emoji captions: large animated emoji overlays matched to each clip's emotion/hook, pop-in at hook and mid-clip, clear of the speaker's face and burned-in captions. Verify color emoji render (no tofu).
+- Black-and-white to color transitions where they fit: start desaturated for somber/warning hooks, bloom to color at the reveal/punchline.
+- Small watermark in the bottom right corner: `@BhaskarPlayzOfficial`, subtle and readable, above the progress bar.
+- Signature gradient frame and animated progress bar at the very bottom.
+- Keep 1080x1920 H.264+AAC, same durations; verify with ffprobe and a contact sheet.
+- Default set size when the user asks for a series: 15 clips per video, top clip published first, then one per day.
